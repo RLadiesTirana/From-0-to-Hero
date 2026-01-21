@@ -1,0 +1,344 @@
+---
+title: "Linear Algebra in Action (R & Python)"
+output:
+  html_notebook: default
+  ioslides_presentation: default
+---
+
+# Vectors
+
+A vector is an ordered collection of numbers.
+
+$$
+\mathbf{v} = (v_1, v_2, \dots, v_n)
+$$
+
+Vectors are used to represent data points, directions, and features.
+
+## Creating Vectors in R
+
+```{r}
+# c() function
+v = c(2, 3, 5, 9)
+v
+```
+
+```{r}
+# seq() function
+x = seq(from = 1, to = 9, by = 3)
+x
+u = seq(from = 1, to = 9, length.out = 9)
+u
+```
+
+```{r}
+# rep() function
+rep(v, each = 2)
+rep(v, times = 3)
+```
+
+```{r}
+# The colon (:) operator
+a = 2:10
+a
+b = 10:2
+b
+```
+
+```{r}
+# sample() function
+w = sample(c(0,1), size = 10, replace = TRUE)
+w
+```
+
+## Mathematical Operations
+
+The table below shows some arithmetic operators.
+
+| Operator | Description                                |
+|:--------:|--------------------------------------------|
+|   `+`    | Addition                                   |
+|   `-`    | Subtraction                                |
+|   `*`    | Multiplication (element-wise)              |
+|   `/`    | Division                                   |
+|   `^`    | Power                                      |
+|   `%%`   | The remainder of a division                |
+|  `%/%`   | The quotient of division without remainder |
+
+### 1) Vectors and scalars
+
+```{r}
+# Addition
+v + 2
+```
+
+```{r}
+# Subtraction
+v - 3
+```
+
+```{r}
+# Multiplication
+v * 2
+```
+
+```{r}
+# Division
+v / 2
+```
+
+```{r}
+# The remainder of division
+v %% 2
+```
+
+```{r}
+# Integer division
+v %/% 2
+```
+
+### 2) Vectors and vectors
+
+We will consider the case of vectors with the same length
+
+```{r}
+u = 1:4
+length(u)
+length(v)
+
+```
+
+```{r}
+# Addition
+v + u
+```
+
+```{r}
+# Subtraction
+v -u
+```
+
+```{r}
+# Element-wise multiplication
+v * u
+```
+
+```{r}
+# Division
+v / u
+```
+
+## Dot Product
+
+The dot product of two vectors is defined as:
+
+$$
+\mathbf{v} \cdot \mathbf{w} = \sum v_i w_i
+$$
+
+```{r}
+v
+u
+v %*% u
+```
+
+# Matrix Definition
+
+Mathematically, a matrix is written as:
+
+$$
+A \in \mathbb{R}^{m \times n}
+$$
+
+where:
+
+-   $m$ is the number of rows\
+-   $n$ is the number of columns
+
+## Creating a Matrix
+
+```{r}
+# Create matrix by columns
+M = matrix(1:12, nrow = 3)
+M
+
+```
+
+```{r}
+# Create matrix by rows
+N = matrix(1:12, nrow = 3, byrow = TRUE)
+N
+
+```
+
+## Mathematical Operations
+
+Matrices are often used to solve mathematical problems such as solving systems of linear equations, estimate regression models, and many more.
+
+### Matrices and Scalars
+
+```{r}
+# Addition
+M + 3
+```
+
+```{r}
+# Subtraction
+M - 2
+```
+
+```{r}
+# Multiplication
+M * 4
+```
+
+```{r}
+# Power
+M ^ 2
+```
+
+```{r}
+# Division
+M / 3
+```
+
+### Matrices and Matrices
+
+Matrix addition and subtraction are performed element-wise. Element-wise multiplication multiplies corresponding elements of matrices.
+
+```{r}
+# Addition
+A = matrix(1:9, nrow = 3)
+A
+B = matrix(10:18, nrow = 3)
+B
+A + B
+```
+
+```{r}
+# Subtraction
+B - A
+```
+
+```{r}
+# Element-wise multiplication
+A * B
+```
+
+```{r}
+# Division
+B / A
+```
+
+### Matrix Multiplication
+
+Matrix multiplication follows specific mathematical rules and is not the same as element-wise multiplication.
+
+```{r}
+C = matrix(c(1, 2, 4, 8, 9, 10), nrow = 2)
+C
+D = matrix(c(1, 3, 5, 7, 8, 9), nrow = 3)
+D
+C %*% D
+```
+
+### Transpose of a Matrix
+
+The transpose of a matrix swaps rows and columns.
+
+```{r}
+t(C)
+```
+
+### Determinant of a Matrix
+
+```{r}
+E = matrix(c(2, 4, 5, 1), nrow = 2)
+E
+det(E)
+```
+
+### Inverse of a Matrix
+
+The inverse exists only for square matrices with a non-zero determinant.
+
+```{r}
+E_inv = solve(E)
+E_inv
+```
+
+### Identity Matrix
+
+```{r}
+diag(4)
+```
+
+```{r}
+E %*% E_inv
+```
+
+# Solving Linear Systems
+
+A **system of linear equations** is a set of equations with the same unknowns. Solving the system means finding the values of the unknowns that satisfy all equations simultaneously.
+
+## Matrix Form
+
+A system of linear equations can be written in matrix form as:
+
+$$
+A \mathbf{x} = \mathbf{b}
+$$
+
+where: - $A$ is the coefficient matrix\
+- $\mathbf{x}$ is the vector of unknowns\
+- $\mathbf{b}$ is the vector of constants
+
+### Example of a Linear System
+
+Consider the following system of linear equations:
+
+$$
+\displaystyle
+\begin{cases}
+2x + y = 1 \\
+x + 3y = 2
+\end{cases}
+$$
+
+### Matrix Form
+
+The system can be written in matrix form as:
+
+$$
+\begin{pmatrix}
+2 & 1 \\
+1 & 3
+\end{pmatrix}
+\begin{pmatrix}
+x \\
+y
+\end{pmatrix}
+=
+\begin{pmatrix}
+1 \\
+2
+\end{pmatrix}
+$$
+
+### Solution
+
+```{r}
+A = matrix(c(2,1,1,3), nrow = 2, byrow = TRUE)
+A
+b = c(1, 2)
+b
+```
+
+```{r}
+solve(A, b)
+```
+
+```{r}
+x = solve(A) %*% b
+x
+```
